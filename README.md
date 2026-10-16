@@ -1,16 +1,20 @@
-## Hi there 👋
+# People Partners Consult
 
-<!--
-**peoplepartnerstech/peoplepartnerstech** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Site institucional da **People Partners Consult**, uma consultoria de recrutamento e seleção de profissionais de tecnologia sediada em Maringá, PR. O público principal são coordenadores de desenvolvimento.
 
-Here are some ideas to get you started:
+Publicado via GitHub Pages: https://peoplepartnerstech.github.io/
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Estrutura
+
+- `index.html`: página única com HTML, CSS e JS inline, sem etapa de build.
+- `assets/`: favicon, imagem de compartilhamento (`og-image.jpg`) e fotos da equipe (`isabela.jpg`, `maria-carolina.jpg`).
+
+Os contatos (número e mensagem do WhatsApp, e-mail) ficam centralizados nas constantes no final do `index.html`.
+
+## Rodando localmente
+
+```bash
+docker compose up --build
+```
+
+Depois, abra http://localhost:8080. Você também pode abrir o `index.html` direto no navegador.

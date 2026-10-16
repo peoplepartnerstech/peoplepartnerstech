@@ -3,237 +3,764 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="People Partners Tech - Consultoria especializada em contratação de profissionais técnicos">
-    <title>People Partners Tech</title>
-    
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
+    <title>People Partners Consult | Recrutamento de profissionais de tecnologia</title>
+    <meta name="description" content="Recrutamento e seleção de profissionais de tecnologia para coordenadores de desenvolvimento. Processos ágeis e assertivos para você contratar bem sem parar o seu time.">
+    <meta name="theme-color" content="#274675">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="People Partners Consult">
+    <meta property="og:title" content="People Partners Consult | Recrutamento tech">
+    <meta property="og:description" content="Seu time precisa de devs. Você precisa de tempo. Recrutamento e seleção de tecnologia ágil e assertivo.">
+    <meta property="og:url" content="https://peoplepartnerstech.github.io/">
+    <meta property="og:image" content="https://peoplepartnerstech.github.io/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
     <style>
-        html {
-            scroll-behavior: smooth;
+        :root {
+            --navy: #274675;
+            --navy-deep: #1a2f50;
+            --blue: #0478a9;
+            --orange: #fa7d2d;
+            --yellow: #fab21f;
+            --nude: #cfbab5;
+            --cream: #f8f3f1;
+            --ink: #1b2533;
+            --muted: #566173;
+            --line: #e6dcd8;
+            --white: #ffffff;
+            --radius: 18px;
+            --shadow: 0 10px 30px rgba(26, 47, 80, 0.08);
+            --max: 1120px;
         }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
         body {
-            font-family: 'Inter', sans-serif;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
-        .futuristic-gradient {
-            background: linear-gradient(135deg, #0f0c29 0%, #302b63 25%, #24243e 50%, #0f0c29 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+        p { margin: 0; }
+        :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+        .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+        .section { padding: 88px 0; }
+        .section--cream { background: var(--cream); }
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 14px;
         }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .section-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--navy-deep); }
+        .section-lead { margin-top: 16px; font-size: 1.125rem; color: var(--muted); max-width: 640px; }
+        .section-head { margin-bottom: 48px; }
+        .section-head--center { text-align: center; }
+        .section-head--center .section-lead { margin-left: auto; margin-right: auto; }
+
+        /* Faixa de 4 cores da marca */
+        .brand-stripe { display: flex; height: 6px; }
+        .brand-stripe span { flex: 1; }
+        .brand-stripe span:nth-child(1) { background: var(--navy); }
+        .brand-stripe span:nth-child(2) { background: var(--blue); }
+        .brand-stripe span:nth-child(3) { background: var(--orange); }
+        .brand-stripe span:nth-child(4) { background: var(--yellow); }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+            cursor: pointer;
         }
-        .glass {
-            background: rgba(255, 255, 255, 0.05);
+        .btn:hover { transform: translateY(-2px); }
+        .btn--primary { background: var(--orange); color: var(--ink); }
+        .btn--primary:hover { background: #ff8f45; }
+        .btn--blue { background: var(--blue); color: var(--white); }
+        .btn--blue:hover { background: #03668f; }
+        .btn--ghost { border-color: rgba(255, 255, 255, 0.5); color: var(--white); }
+        .btn--ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+        .btn--sm { padding: 10px 18px; font-size: 0.925rem; }
+        .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--line);
         }
-        .neon-glow {
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(147, 51, 234, 0.3);
+        .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+        .logo svg { width: 42px; height: 36px; flex-shrink: 0; }
+        .logo__text { display: flex; flex-direction: column; line-height: 1; }
+        .logo__people { font-weight: 500; letter-spacing: 0.28em; font-size: 1.05rem; }
+        .logo__partners { font-family: 'Dancing Script', cursive; font-size: 1.05rem; color: var(--blue); margin-top: 2px; }
+        .nav { display: flex; align-items: center; gap: 28px; }
+        .nav a { text-decoration: none; font-weight: 600; color: var(--muted); font-size: 0.95rem; }
+        .nav a:hover { color: var(--navy); }
+        .nav .btn { color: var(--ink); }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 0;
+            padding: 8px;
+            color: var(--navy);
+            cursor: pointer;
         }
-        .neon-text {
-            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 0 0 20px rgba(147, 51, 234, 0.6);
+        .menu-toggle svg { width: 28px; height: 28px; }
+
+        @media (max-width: 860px) {
+            .menu-toggle { display: block; }
+            .nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 20px 20px;
+                background: var(--white);
+                border-bottom: 1px solid var(--line);
+                box-shadow: var(--shadow);
+            }
+            .nav.is-open { display: flex; }
+            .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+            .nav .btn { margin-top: 16px; border-bottom: 0; }
         }
-        .cyber-grid {
-            background-image: 
-                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--blue) 100%);
+            color: var(--white);
+            overflow: hidden;
         }
-        .logo-glow {
-            filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 12px rgba(147, 51, 234, 0.3));
+        .hero__inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; padding: 96px 20px 104px; }
+        .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; }
+        .hero h1 em { font-style: normal; color: var(--yellow); }
+        .hero__lead { margin-top: 22px; font-size: 1.2rem; color: rgba(255, 255, 255, 0.85); max-width: 560px; }
+        .hero__actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+        .hero__tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 0.875rem; font-weight: 600; margin-bottom: 22px; }
+        .hero__card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 32px;
         }
-        .logo-glow:hover {
-            filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.7)) drop-shadow(0 0 16px rgba(147, 51, 234, 0.5));
+        .hero__card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: rgba(255, 255, 255, 0.9); }
+        .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+        .checklist li { display: flex; gap: 12px; align-items: flex-start; }
+        .checklist svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--yellow); margin-top: 2px; }
+        .hero__mark { position: absolute; right: -60px; bottom: -40px; width: 340px; opacity: 0.06; pointer-events: none; }
+
+        @media (max-width: 860px) {
+            .hero__inner { grid-template-columns: 1fr; padding: 64px 20px 72px; }
+        }
+
+        /* Cards genéricos */
+        .grid { display: grid; gap: 24px; }
+        .grid--4 { grid-template-columns: repeat(4, 1fr); }
+        .grid--3 { grid-template-columns: repeat(3, 1fr); }
+        .grid--2 { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 960px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } .grid--3 { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) { .grid--4, .grid--2 { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .card h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 10px; }
+        .card p { color: var(--muted); }
+        .card__icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+        }
+        .card__icon svg { width: 24px; height: 24px; }
+        .tone-navy { background: rgba(39, 70, 117, 0.1); color: var(--navy); }
+        .tone-blue { background: rgba(4, 120, 169, 0.1); color: var(--blue); }
+        .tone-orange { background: rgba(250, 125, 45, 0.14); color: #c4561a; }
+        .tone-yellow { background: rgba(250, 178, 31, 0.18); color: #9a6600; }
+
+        /* Processo */
+        .steps { counter-reset: step; }
+        .step { position: relative; padding-top: 28px; }
+        .step::before {
+            counter-increment: step;
+            content: counter(step, decimal-leading-zero);
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--nude);
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 48px;
+            height: 5px;
+            border-radius: 5px;
+        }
+        .step:nth-child(1)::after { background: var(--navy); }
+        .step:nth-child(2)::after { background: var(--blue); }
+        .step:nth-child(3)::after { background: var(--orange); }
+        .step:nth-child(4)::after { background: var(--yellow); }
+        .step h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 10px; }
+        .step p { color: var(--muted); }
+
+        /* Benefícios */
+        .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .benefits__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+        .benefits__list li { display: flex; gap: 16px; }
+        .benefits__list strong { display: block; color: var(--navy-deep); font-size: 1.05rem; margin-bottom: 4px; }
+        .benefits__list span { color: var(--muted); }
+        .benefits__list .card__icon { margin: 0; flex-shrink: 0; }
+        .quote {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+        }
+        .quote p { font-size: 1.35rem; font-weight: 600; line-height: 1.5; }
+        .quote small { display: block; margin-top: 20px; color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+        .quote .brand-stripe { position: absolute; left: 40px; right: 40px; bottom: 0; border-radius: 6px 6px 0 0; overflow: hidden; }
+        @media (max-width: 860px) { .benefits { grid-template-columns: 1fr; gap: 40px; } }
+
+        /* Quem somos */
+        .person { display: flex; flex-direction: column; align-items: flex-start; }
+        .person__top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+        .avatar {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: var(--white);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--nude);
+        }
+        .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .person h3 { font-size: 1.25rem; margin-bottom: 2px; }
+        .person__role { color: var(--blue); font-weight: 600; font-size: 0.95rem; }
+        .person__bio { color: var(--muted); margin-bottom: 22px; }
+        .person .btn { margin-top: auto; }
+        .person .card { height: 100%; }
+
+        /* Lideranças */
+        .leaders {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag { padding: 10px 16px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+        @media (max-width: 860px) { .leaders { grid-template-columns: 1fr; padding: 32px 24px; } }
+
+        /* FAQ */
+        .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+        .faq details {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0 24px;
+        }
+        .faq summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 20px 0;
+            font-weight: 700;
+            color: var(--navy-deep);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: '+'; font-size: 1.4rem; line-height: 1; color: var(--blue); transition: transform .2s ease; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq details p { padding-bottom: 20px; color: var(--muted); }
+
+        /* Contato */
+        .contact { background: var(--navy-deep); color: var(--white); text-align: center; }
+        .contact .section-title { color: var(--white); }
+        .contact .section-lead { color: rgba(255, 255, 255, 0.8); }
+        .contact__actions { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+        .contact__channels { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+        .contact__channels a { display: inline-flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.85); text-decoration: none; font-weight: 600; }
+        .contact__channels a:hover { color: var(--yellow); }
+        .contact__channels svg { width: 20px; height: 20px; }
+
+        /* Footer */
+        .footer { background: var(--white); padding: 40px 0; border-top: 1px solid var(--line); }
+        .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+        .footer small { color: var(--muted); font-size: 0.9rem; }
+        .social { display: flex; gap: 12px; }
+        .social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--cream);
+            color: var(--navy);
+            transition: background-color .2s ease, color .2s ease;
+        }
+        .social a:hover { background: var(--navy); color: var(--white); }
+        .social svg { width: 20px; height: 20px; }
+
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25d366;
+            color: var(--white);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 40;
+            transition: transform .2s ease;
+        }
+        .whatsapp-float:hover { transform: scale(1.06); }
+        .whatsapp-float svg { width: 30px; height: 30px; }
+
+        [hidden] { display: none !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
-<body class="futuristic-gradient text-white">
+<body>
+    <!-- Ícones reutilizados -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0478a9"/>
+                <stop offset="1" stop-color="#274675"/>
+            </linearGradient>
+        </defs>
+        <symbol id="i-logo" viewBox="0 0 120 100">
+            <g fill="none" stroke-width="5" stroke-linecap="round">
+                <circle cx="32" cy="20" r="13"/>
+                <circle cx="88" cy="20" r="13"/>
+                <circle cx="60" cy="40" r="9"/>
+                <path d="M12 97V62a20 20 0 0 1 40 0"/>
+                <path d="M68 62a20 20 0 0 1 40 0v35"/>
+                <path d="M48 97V68a12 12 0 0 1 24 0v29"/>
+            </g>
+        </symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/>
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+        </symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></g>
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></g>
+        </symbol>
+    </svg>
+
     <!-- Header -->
-    <header class="glass sticky top-0 z-50 border-b border-cyan-400/40">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <a href="#" class="flex items-center space-x-3">
-                    <img src="logo.jpg" alt="People Partners Tech" class="h-8 md:h-10 lg:h-12 w-auto object-contain transition-all logo-glow">
-                    <span class="text-xl font-bold bg-gradient-to-r from-cyan-300 to-purple-300 bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">People Partners Tech</span>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#topo" class="logo" aria-label="People Partners Consult, início">
+                <svg aria-hidden="true" stroke="url(#logo-grad)"><use href="#i-logo"/></svg>
+                <span class="logo__text">
+                    <span class="logo__people">PEOPLE</span>
+                    <span class="logo__partners">partners</span>
+                </span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <nav class="nav" id="menu" aria-label="Principal">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#quem-somos">Quem somos</a>
+                <a href="#faq">Dúvidas</a>
+                <a href="#contato">Contato</a>
+                <a class="btn btn--primary btn--sm" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    Falar no WhatsApp
                 </a>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#servicos" class="text-cyan-200 hover:text-cyan-300 transition font-medium">Serviços</a>
-                    <a href="#sobre" class="text-cyan-200 hover:text-cyan-300 transition font-medium">Sobre</a>
-                    <a href="#contato" class="text-cyan-200 hover:text-cyan-300 transition font-medium">Contato</a>
-                </div>
-                <a href="https://wa.me/5544998047955?text=Olá!%20Vi%20o%20site%20da%20People%20Partners%20Tech%20e%20tenho%20interesse%20em%20conhecer%20melhor%20os%20serviços%20de%20contratação%20de%20profissionais%20técnicos.%20Podemos%20conversar?" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-cyan-400 to-purple-400 text-white px-6 py-2 rounded-lg hover:from-cyan-300 hover:to-purple-300 transition font-medium neon-glow shadow-lg shadow-cyan-500/50 inline-block">
-                    Fale Conosco
-                </a>
-            </div>
-        </nav>
+            </nav>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative py-20 lg:py-32 overflow-hidden cyber-grid">
-        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-purple-500/10 to-pink-500/10"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 neon-text">
-                    <span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                        Construa o time tech que sua empresa merece
-                    </span>
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-                    Consultoria especializada em contratação de profissionais técnicos. 
-                    Reduzimos significativamente o risco de contratações erradas, economizando seu tempo e recursos.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="https://wa.me/5544998047955?text=Olá!%20Vi%20o%20site%20da%20People%20Partners%20Tech%20e%20tenho%20interesse%20em%20conhecer%20melhor%20os%20serviços%20de%20contratação%20de%20profissionais%20técnicos.%20Podemos%20conversar?" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-cyan-500 to-purple-500 text-white px-8 py-4 rounded-xl hover:from-cyan-400 hover:to-purple-400 transition font-semibold text-lg neon-glow transform hover:scale-105 inline-block text-center">
-                        Começar Agora
-                    </a>
-                    <a href="#sobre" class="glass text-cyan-400 px-8 py-4 rounded-xl border-2 border-cyan-500/50 hover:border-cyan-400 transition font-semibold text-lg hover:bg-cyan-500/10 inline-block text-center">
-                        Saiba Mais
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Problema/Solução Section -->
-    <section id="sobre" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
+    <main id="topo">
+        <!-- Hero -->
+        <section class="hero">
+            <svg class="hero__mark" aria-hidden="true" stroke="#ffffff"><use href="#i-logo"/></svg>
+            <div class="container hero__inner">
                 <div>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                        O problema que resolvemos
-                    </h2>
-                    <div class="space-y-4 text-gray-300 text-lg">
-                        <p>
-                            Muitas empresas contratam errado na área tech, perdendo tempo, dinheiro e oportunidades. 
-                            Seu time técnico está ocupado demais para se dedicar ao processo de recrutamento.
-                        </p>
-                        <p>
-                            Nós entendemos o que você precisa e encontramos os talentos certos, 
-                            no momento certo, com a expertise certa.
-                        </p>
+                    <span class="hero__tag">Recrutamento e seleção de tecnologia</span>
+                    <h1>Seu time precisa de devs. <em>Você precisa de tempo.</em></h1>
+                    <p class="hero__lead">
+                        Você coordena o desenvolvimento, e a gente cuida da contratação. Encontramos pessoas que dominam a stack e combinam com o seu time, com um processo ágil e assertivo.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
+                            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                            Abrir uma vaga
+                        </a>
+                        <a class="btn btn--ghost" href="#como-funciona">Ver como funciona</a>
                     </div>
                 </div>
-                <div class="glass rounded-3xl p-8 border border-cyan-500/30 neon-glow">
-                    <div class="space-y-6">
-                        <div class="flex items-start space-x-4">
-                            <div class="bg-gradient-to-br from-cyan-500 to-purple-500 text-white rounded-xl p-3 shadow-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-cyan-400 mb-1 text-lg">Match Perfeito</h3>
-                                <p class="text-gray-300">Encontramos o profissional ideal para sua necessidade específica</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-4">
-                            <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-xl p-3 shadow-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-purple-400 mb-1 text-lg">Economia de Tempo</h3>
-                                <p class="text-gray-300">Seu time foca no que importa enquanto nós cuidamos da contratação</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start space-x-4">
-                            <div class="bg-gradient-to-br from-pink-500 to-cyan-500 text-white rounded-xl p-3 shadow-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-pink-400 mb-1 text-lg">Maior Taxa de Sucesso</h3>
-                                <p class="text-gray-300">Processo estruturado que reduz significativamente o risco de contratações erradas</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <aside class="hero__card">
+                    <h2>Para você, coordenador de desenvolvimento:</h2>
+                    <ul class="checklist">
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Menos horas do time presas em entrevistas</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Candidatos já avaliados no técnico e no comportamental</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Um processo que entende de stack, senioridade e cultura</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Acompanhamento próximo do briefing até a contratação</span></li>
+                    </ul>
+                </aside>
             </div>
-        </div>
-    </section>
+            <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </section>
 
-    <!-- Serviços Section -->
-    <section id="servicos" class="py-20 relative cyber-grid">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                    Como trabalhamos
-                </h2>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-                    Processo estruturado para garantir o melhor resultado
-                </p>
+        <!-- Dores -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Soa familiar?</span>
+                    <h2 class="section-title">Contratar dev não deveria travar a sua sprint</h2>
+                    <p class="section-lead">Quem coordena um time de desenvolvimento sabe quanto uma vaga aberta custa: entregas atrasadas, time sobrecarregado e você longe do que realmente importa.</p>
+                </div>
+                <div class="grid grid--4">
+                    <article class="card">
+                        <div class="card__icon tone-navy">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                        </div>
+                        <h3>Entrevistas sem fim</h3>
+                        <p>Você e os seniores do time gastam horas triando currículos e conversando com quem não tem o perfil.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon tone-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+                        </div>
+                        <h3>RH que não fala a língua</h3>
+                        <p>Os candidatos chegam sem aderência à stack ou à senioridade que a vaga realmente pede.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon tone-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+                        </div>
+                        <h3>Contratação errada</h3>
+                        <p>Quando a pessoa não se encaixa no time, o custo vem em retrabalho, clima ruim e uma nova vaga aberta.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon tone-yellow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        </div>
+                        <h3>Vaga parada</h3>
+                        <p>As semanas passam, a demanda cresce e o roadmap fica esperando a próxima contratação.</p>
+                    </article>
+                </div>
             </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass rounded-2xl p-8 border border-cyan-500/30 hover:border-cyan-400 transition transform hover:scale-105 hover:neon-glow">
-                    <div class="bg-gradient-to-br from-cyan-500 to-purple-500 w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                        <span class="text-2xl font-bold text-white">1</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-cyan-400 mb-3">Entendemos sua necessidade</h3>
-                    <p class="text-gray-300">
-                        Analisamos sua cultura, stack tecnológica e perfil ideal do profissional que você busca.
-                    </p>
-                </div>
-                <div class="glass rounded-2xl p-8 border border-purple-500/30 hover:border-purple-400 transition transform hover:scale-105 hover:neon-glow">
-                    <div class="bg-gradient-to-br from-purple-500 to-pink-500 w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                        <span class="text-2xl font-bold text-white">2</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-purple-400 mb-3">Buscamos e selecionamos</h3>
-                    <p class="text-gray-300">
-                        Utilizamos nossa rede e expertise para encontrar os melhores candidatos do mercado.
-                    </p>
-                </div>
-                <div class="glass rounded-2xl p-8 border border-pink-500/30 hover:border-pink-400 transition transform hover:scale-105 hover:neon-glow">
-                    <div class="bg-gradient-to-br from-pink-500 to-cyan-500 w-14 h-14 rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                        <span class="text-2xl font-bold text-white">3</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-pink-400 mb-3">Entregamos o match perfeito</h3>
-                    <p class="text-gray-300">
-                        Apresentamos candidatos pré-qualificados que realmente fazem sentido para sua empresa.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section -->
-    <section id="contato" class="py-20 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 opacity-90"></div>
-        <div class="absolute inset-0 cyber-grid opacity-30"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 neon-text">
-                Pronto para construir seu time tech?
-            </h2>
-            <p class="text-xl text-gray-200 mb-8">
-                Fale conosco e descubra como podemos ajudar sua empresa a contratar os melhores talentos.
-            </p>
-            <a href="https://wa.me/5544998047955?text=Olá!%20Vi%20o%20site%20da%20People%20Partners%20Tech%20e%20tenho%20interesse%20em%20conhecer%20melhor%20os%20serviços%20de%20contratação%20de%20profissionais%20técnicos.%20Podemos%20conversar?" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-cyan-500 to-purple-500 text-white px-8 py-4 rounded-xl hover:from-cyan-400 hover:to-purple-400 transition font-semibold text-lg shadow-2xl neon-glow transform hover:scale-105 inline-block">
-                Agendar uma conversa
+        <!-- Como funciona -->
+        <section class="section section--cream" id="como-funciona">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Como funciona</span>
+                    <h2 class="section-title">Um processo ágil, feito junto com você</h2>
+                    <p class="section-lead">Você participa nos momentos que importam. O resto fica com a gente.</p>
+                </div>
+                <div class="grid grid--4 steps">
+                    <div class="step">
+                        <h3>Briefing com o coordenador</h3>
+                        <p>Entendemos a stack, a senioridade, os desafios do projeto e a cultura do seu time.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Busca ativa</h3>
+                        <p>Vamos atrás dos profissionais certos, inclusive de quem não está procurando vaga.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Avaliação técnica e comportamental</h3>
+                        <p>Filtramos aderência técnica, soft skills e fit cultural antes de qualquer conversa com você.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Shortlist e contratação</h3>
+                        <p>Você recebe poucos candidatos, todos qualificados, e nós acompanhamos até o aceite da proposta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="section">
+            <div class="container benefits">
+                <div>
+                    <span class="eyebrow">O que você ganha</span>
+                    <h2 class="section-title">Mais foco no produto, menos tempo recrutando</h2>
+                    <ul class="benefits__list" style="margin-top: 32px;">
+                        <li>
+                            <div class="card__icon tone-navy"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+                            <div><strong>Tempo de volta para o time</strong><span>Seus seniores entrevistam só quem já passou pelo nosso filtro.</span></div>
+                        </li>
+                        <li>
+                            <div class="card__icon tone-blue"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+                            <div><strong>Contratações mais assertivas</strong><span>Olhamos para o técnico e para as pessoas, para reduzir o risco de errar.</span></div>
+                        </li>
+                        <li>
+                            <div class="card__icon tone-orange"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+                            <div><strong>Parceria próxima</strong><span>Comunicação direta e transparência em cada etapa do processo.</span></div>
+                        </li>
+                    </ul>
+                </div>
+                <figure class="quote" style="margin: 0;">
+                    <p>“Apaixonadas por pessoas, conectamos empresas e talentos por meio de processos ágeis e assertivos.”</p>
+                    <small>People Partners Consult · Maringá, PR</small>
+                    <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Quem somos -->
+        <section class="section section--cream" id="quem-somos">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow">Quem somos</span>
+                    <h2 class="section-title">Pessoas cuidando de pessoas</h2>
+                    <p class="section-lead">A People Partners Consult é uma consultoria de gestão de pessoas que nasceu em Maringá, PR, para tornar o recrutamento mais humano, ágil e assertivo.</p>
+                </div>
+                <div class="grid grid--2">
+                    <div class="person">
+                        <article class="card">
+                            <div class="person__top">
+                                <div class="avatar">
+                                    ID
+                                    <!-- TODO: salvar a foto em assets/isabela.jpg -->
+                                    <img src="assets/isabela.jpg" alt="Foto de Isabela Dias Neves" loading="lazy" onerror="this.remove()">
+                                </div>
+                                <div>
+                                    <h3>Isabela Dias Neves</h3>
+                                    <!-- TODO: cargo real -->
+                                    <p class="person__role">[cargo]</p>
+                                </div>
+                            </div>
+                            <!-- TODO: mini-bio real -->
+                            <p class="person__bio">[mini-bio da Isabela: experiência, foco em recrutamento tech, o que ela traz para o processo.]</p>
+                            <a class="btn btn--blue btn--sm" href="https://www.linkedin.com/in/isabela-dias-neves-a3a03970/" target="_blank" rel="noopener noreferrer">
+                                <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+                                Ver LinkedIn
+                            </a>
+                        </article>
+                    </div>
+                    <div class="person">
+                        <article class="card">
+                            <div class="person__top">
+                                <div class="avatar">
+                                    MC
+                                    <!-- TODO: salvar a foto em assets/maria-carolina.jpg -->
+                                    <img src="assets/maria-carolina.jpg" alt="Foto de Maria Carolina Ribeiro" loading="lazy" onerror="this.remove()">
+                                </div>
+                                <div>
+                                    <h3>Maria Carolina Ribeiro</h3>
+                                    <!-- TODO: cargo real -->
+                                    <p class="person__role">[cargo]</p>
+                                </div>
+                            </div>
+                            <!-- TODO: mini-bio real -->
+                            <p class="person__bio">[mini-bio da Maria Carolina: experiência, foco em recrutamento tech, o que ela traz para o processo.]</p>
+                            <a class="btn btn--blue btn--sm" href="https://www.linkedin.com/in/mariacarolinaribeiro/" target="_blank" rel="noopener noreferrer">
+                                <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+                                Ver LinkedIn
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lideranças -->
+        <section class="section">
+            <div class="container">
+                <div class="leaders">
+                    <div>
+                        <span class="eyebrow">Além da contratação</span>
+                        <h2 class="section-title">Também apoiamos quem lidera</h2>
+                        <p class="section-lead">Contratar bem é o primeiro passo. Para coordenadores que querem desenvolver o próprio time e a própria liderança, oferecemos mentoria e programas de desenvolvimento.</p>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Desenvolvimento de lideranças</span>
+                        <span class="tag">Mentoria para líderes</span>
+                        <span class="tag">RH ágil</span>
+                        <span class="tag">Programas de estágio</span>
+                        <span class="tag">Desenvolvimento de times de RH</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <!-- TODO: revisar as respostas com a equipe -->
+        <section class="section section--cream" id="faq">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow">Dúvidas frequentes</span>
+                    <h2 class="section-title">Antes de abrir sua vaga</h2>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>Quais perfis vocês recrutam?</summary>
+                        <p>Profissionais de tecnologia de diferentes níveis e especialidades, como desenvolvimento back-end, front-end, mobile, QA, dados e lideranças técnicas. Conte sua necessidade e avaliamos juntos.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto do meu tempo o processo exige?</summary>
+                        <p>Pouco. Você participa do briefing inicial e das entrevistas finais com a shortlist. A busca, a triagem e as avaliações ficam com a gente.</p>
+                    </details>
+                    <details>
+                        <summary>Vocês avaliam a parte técnica?</summary>
+                        <p>Sim. Alinhamos com você os critérios técnicos da vaga e combinamos essa análise com a avaliação comportamental e de fit cultural.</p>
+                    </details>
+                    <details>
+                        <summary>Atendem vagas remotas ou de outras cidades?</summary>
+                        <p>Sim. Estamos em Maringá, PR, e atendemos vagas presenciais, híbridas e remotas.</p>
+                    </details>
+                    <details>
+                        <summary>Como começo?</summary>
+                        <p>Mande uma mensagem no WhatsApp contando sobre a vaga. Marcamos uma conversa rápida para entender o que seu time precisa.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section class="section contact" id="contato">
+            <div class="container">
+                <span class="eyebrow" style="color: var(--yellow);">Vamos conversar</span>
+                <h2 class="section-title">Tem uma vaga aberta no seu time?</h2>
+                <p class="section-lead" style="margin-left: auto; margin-right: auto;">Conte o que você precisa e a gente cuida do resto.</p>
+                <div class="contact__actions">
+                    <a class="btn btn--primary" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+                <div class="contact__channels">
+                    <a data-email href="#" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-email-text></span></a>
+                    <a href="https://www.instagram.com/peoplepartnersconsult/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@peoplepartnersconsult</a>
+                    <a href="https://www.linkedin.com/company/people-partners-consult" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>People Partners Consult</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="#topo" class="logo" aria-label="People Partners Consult, voltar ao topo">
+                <svg aria-hidden="true" stroke="url(#logo-grad)"><use href="#i-logo"/></svg>
+                <span class="logo__text">
+                    <span class="logo__people">PEOPLE</span>
+                    <span class="logo__partners">partners</span>
+                </span>
             </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="glass border-t border-cyan-500/20 text-gray-400 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <div class="flex justify-center mb-4">
-                    <img src="logo.jpg" alt="People Partners Tech" class="h-10 md:h-12 lg:h-14 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity">
-                </div>
-                <p class="mb-4 text-gray-300">Consultoria especializada em contratação de profissionais técnicos</p>
-                <p class="text-sm text-gray-500">© 2024 People Partners Tech. Todos os direitos reservados.</p>
+            <small>© <span data-year>2026</span> People Partners Consult · Maringá, PR</small>
+            <div class="social">
+                <a href="https://www.instagram.com/peoplepartnersconsult/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                <a href="https://www.linkedin.com/company/people-partners-consult" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                <a data-email href="#" aria-label="E-mail" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
             </div>
         </div>
     </footer>
+
+    <a class="whatsapp-float" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+        <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    </a>
+
+    <script>
+        // Contatos centralizados: altere aqui.
+        const WHATSAPP_NUMBER = '5544998047955';
+        const WHATSAPP_MESSAGE = 'Olá! Vi o site da People Partners Consult e tenho uma vaga de tecnologia para o meu time. Podemos conversar?';
+        const EMAIL = ''; // TODO: e-mail de contato
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+        document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = waUrl; });
+
+        if (EMAIL) {
+            document.querySelectorAll('[data-email]').forEach((a) => {
+                a.href = `mailto:${EMAIL}`;
+                a.hidden = false;
+            });
+            document.querySelectorAll('[data-email-text]').forEach((el) => { el.textContent = EMAIL; });
+        }
+
+        document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+        const toggle = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('menu');
+        toggle.addEventListener('click', () => {
+            const open = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        });
+        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+            menu.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Abrir menu');
+        }));
+    </script>
 </body>
 </html>

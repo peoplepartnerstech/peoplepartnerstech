@@ -1,6 +1,6 @@
 README.md
 .git
-.gitignore
+.gitattributes
 docker-compose.yml
 Dockerfile
 .dockerignore

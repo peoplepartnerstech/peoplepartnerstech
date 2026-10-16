@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   web:
     build: .
@@ -7,6 +5,6 @@ services:
       - "8080:80"
     volumes:
       - ./index.html:/usr/share/nginx/html/index.html:ro
-      - ./logo.jpg:/usr/share/nginx/html/logo.jpg:ro
-    container_name: peoplepartners-tech
+      - ./assets:/usr/share/nginx/html/assets:ro
+    container_name: people-partners-consult
     restart: unless-stopped
