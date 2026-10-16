@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>People Partners Consult | Recrutamento de profissionais de tecnologia</title>
-    <meta name="description" content="Recrutamento e seleção de profissionais de tecnologia para coordenadores de desenvolvimento. Processos ágeis e assertivos para você contratar bem sem parar o seu time.">
+    <meta name="description" content="Recrutamento e seleção de profissionais de tecnologia para coordenadores de desenvolvimento. Um processo ágil e assertivo para contratar bem sem comprometer as entregas da sua equipe.">
     <meta name="theme-color" content="#274675">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="People Partners Consult">
     <meta property="og:title" content="People Partners Consult | Recrutamento tech">
-    <meta property="og:description" content="Seu time precisa de devs. Você precisa de tempo. Recrutamento e seleção de tecnologia ágil e assertivo.">
+    <meta property="og:description" content="Seu time precisa de talentos em tecnologia. Você precisa de tempo. Recrutamento e seleção em tecnologia, ágil e assertivo.">
     <meta property="og:url" content="https://peoplepartnerstech.github.io/">
     <meta property="og:image" content="https://peoplepartnerstech.github.io/assets/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -376,6 +376,27 @@
         .whatsapp-float:hover { transform: scale(1.06); }
         .whatsapp-float svg { width: 30px; height: 30px; }
 
+        /* Seletor de idioma */
+        .lang { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+        .lang button {
+            border: 0;
+            background: none;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .lang button:hover { color: var(--navy); }
+        .lang button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+        .header .nav { margin-left: auto; }
+        @media (max-width: 860px) {
+            .header .lang { margin-left: auto; }
+        }
+
         [hidden] { display: none !important; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -423,26 +444,31 @@
     <!-- Header -->
     <header class="header">
         <div class="container header__inner">
-            <a href="#topo" class="logo" aria-label="People Partners Consult, início">
+            <a href="#topo" class="logo" aria-label="People Partners Consult, início" data-i18n-attr="aria-label:a11y.home">
                 <svg aria-hidden="true" stroke="url(#logo-grad)"><use href="#i-logo"/></svg>
                 <span class="logo__text">
                     <span class="logo__people">PEOPLE</span>
                     <span class="logo__partners">partners</span>
                 </span>
             </a>
+            <nav class="nav" id="menu" aria-label="Principal" data-i18n-attr="aria-label:a11y.nav">
+                <a href="#como-funciona" data-i18n="nav.how">Como funciona</a>
+                <a href="#quem-somos" data-i18n="nav.about">Quem somos</a>
+                <a href="#faq" data-i18n="nav.faq">Dúvidas</a>
+                <a href="#contato" data-i18n="nav.contact">Contato</a>
+                <a class="btn btn--primary btn--sm" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    <span data-i18n="nav.cta">Fale conosco</span>
+                </a>
+            </nav>
+            <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:a11y.lang">
+                <button type="button" data-lang="pt" lang="pt-BR" aria-pressed="true" title="Português">PT</button>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+                <button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button>
+            </div>
             <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
-            <nav class="nav" id="menu" aria-label="Principal">
-                <a href="#como-funciona">Como funciona</a>
-                <a href="#quem-somos">Quem somos</a>
-                <a href="#faq">Dúvidas</a>
-                <a href="#contato">Contato</a>
-                <a class="btn btn--primary btn--sm" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
-                    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                    Falar no WhatsApp
-                </a>
-            </nav>
         </div>
     </header>
 
@@ -452,68 +478,66 @@
             <svg class="hero__mark" aria-hidden="true" stroke="#ffffff"><use href="#i-logo"/></svg>
             <div class="container hero__inner">
                 <div>
-                    <span class="hero__tag">Recrutamento e seleção de tecnologia</span>
-                    <h1>Seu time precisa de devs. <em>Você precisa de tempo.</em></h1>
-                    <p class="hero__lead">
-                        Você coordena o desenvolvimento, e a gente cuida da contratação. Encontramos pessoas que dominam a stack e combinam com o seu time, com um processo ágil e assertivo.
-                    </p>
+                    <span class="hero__tag" data-i18n="hero.tag">Recrutamento e seleção em tecnologia</span>
+                    <h1 data-i18n-html="hero.title">Seu time precisa de talentos em tecnologia. <em>Você precisa de tempo.</em></h1>
+                    <p class="hero__lead" data-i18n="hero.lead">Enquanto você lidera o desenvolvimento, nós conduzimos todo o processo de contratação. Identificamos profissionais com domínio técnico e alinhamento à cultura da sua equipe, por meio de um processo ágil e assertivo.</p>
                     <div class="hero__actions">
                         <a class="btn btn--primary" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
                             <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                            Abrir uma vaga
+                            <span data-i18n="hero.cta">Iniciar um processo seletivo</span>
                         </a>
-                        <a class="btn btn--ghost" href="#como-funciona">Ver como funciona</a>
+                        <a class="btn btn--ghost" href="#como-funciona" data-i18n="hero.cta2">Conheça o processo</a>
                     </div>
                 </div>
                 <aside class="hero__card">
-                    <h2>Para você, coordenador de desenvolvimento:</h2>
+                    <h2 data-i18n="hero.cardTitle">Para coordenadores de desenvolvimento:</h2>
                     <ul class="checklist">
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Menos horas do time presas em entrevistas</span></li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Candidatos já avaliados no técnico e no comportamental</span></li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Um processo que entende de stack, senioridade e cultura</span></li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Acompanhamento próximo do briefing até a contratação</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.check1">Menos horas da equipe dedicadas a entrevistas</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.check2">Candidatos avaliados técnica e comportamentalmente</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.check3">Um processo que compreende stack, senioridade e cultura</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.check4">Acompanhamento próximo, do briefing à contratação</span></li>
                     </ul>
                 </aside>
             </div>
             <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </section>
 
-        <!-- Dores -->
+        <!-- Desafios -->
         <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Soa familiar?</span>
-                    <h2 class="section-title">Contratar dev não deveria travar a sua sprint</h2>
-                    <p class="section-lead">Quem coordena um time de desenvolvimento sabe quanto uma vaga aberta custa: entregas atrasadas, time sobrecarregado e você longe do que realmente importa.</p>
+                    <span class="eyebrow" data-i18n="pain.eyebrow">Desafios comuns</span>
+                    <h2 class="section-title" data-i18n="pain.title">Contratar não deveria comprometer as entregas da sua equipe</h2>
+                    <p class="section-lead" data-i18n="pain.lead">Quem coordena uma equipe de desenvolvimento conhece o custo de uma vaga em aberto: entregas atrasadas, equipe sobrecarregada e menos tempo para o que é estratégico.</p>
                 </div>
                 <div class="grid grid--4">
                     <article class="card">
                         <div class="card__icon tone-navy">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
                         </div>
-                        <h3>Entrevistas sem fim</h3>
-                        <p>Você e os seniores do time gastam horas triando currículos e conversando com quem não tem o perfil.</p>
+                        <h3 data-i18n="pain.1.title">Entrevistas em excesso</h3>
+                        <p data-i18n="pain.1.text">Você e os profissionais seniores da equipe dedicam horas à triagem de currículos e a entrevistas com perfis pouco aderentes.</p>
                     </article>
                     <article class="card">
                         <div class="card__icon tone-blue">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
                         </div>
-                        <h3>RH que não fala a língua</h3>
-                        <p>Os candidatos chegam sem aderência à stack ou à senioridade que a vaga realmente pede.</p>
+                        <h3 data-i18n="pain.2.title">Recrutamento sem visão técnica</h3>
+                        <p data-i18n="pain.2.text">Os candidatos chegam sem aderência à stack ou à senioridade que a posição exige.</p>
                     </article>
                     <article class="card">
                         <div class="card__icon tone-orange">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
                         </div>
-                        <h3>Contratação errada</h3>
-                        <p>Quando a pessoa não se encaixa no time, o custo vem em retrabalho, clima ruim e uma nova vaga aberta.</p>
+                        <h3 data-i18n="pain.3.title">Contratações equivocadas</h3>
+                        <p data-i18n="pain.3.text">Quando o profissional não se adapta à equipe, o custo aparece em retrabalho, desgaste e uma nova vaga em aberto.</p>
                     </article>
                     <article class="card">
                         <div class="card__icon tone-yellow">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         </div>
-                        <h3>Vaga parada</h3>
-                        <p>As semanas passam, a demanda cresce e o roadmap fica esperando a próxima contratação.</p>
+                        <h3 data-i18n="pain.4.title">Vagas abertas por muito tempo</h3>
+                        <p data-i18n="pain.4.text">As semanas passam, a demanda cresce e o roadmap aguarda a próxima contratação.</p>
                     </article>
                 </div>
             </div>
@@ -523,26 +547,26 @@
         <section class="section section--cream" id="como-funciona">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Como funciona</span>
-                    <h2 class="section-title">Um processo ágil, feito junto com você</h2>
-                    <p class="section-lead">Você participa nos momentos que importam. O resto fica com a gente.</p>
+                    <span class="eyebrow" data-i18n="how.eyebrow">Como funciona</span>
+                    <h2 class="section-title" data-i18n="how.title">Um processo estruturado, construído com você</h2>
+                    <p class="section-lead" data-i18n="how.lead">Você participa dos momentos decisivos; nós cuidamos das demais etapas.</p>
                 </div>
                 <div class="grid grid--4 steps">
                     <div class="step">
-                        <h3>Briefing com o coordenador</h3>
-                        <p>Entendemos a stack, a senioridade, os desafios do projeto e a cultura do seu time.</p>
+                        <h3 data-i18n="how.1.title">Briefing com a liderança</h3>
+                        <p data-i18n="how.1.text">Compreendemos a stack, a senioridade, os desafios do projeto e a cultura da sua equipe.</p>
                     </div>
                     <div class="step">
-                        <h3>Busca ativa</h3>
-                        <p>Vamos atrás dos profissionais certos, inclusive de quem não está procurando vaga.</p>
+                        <h3 data-i18n="how.2.title">Hunting e mapeamento de mercado</h3>
+                        <p data-i18n="how.2.text">Identificamos e abordamos os profissionais mais aderentes, inclusive aqueles que não estão em busca ativa de oportunidades.</p>
                     </div>
                     <div class="step">
-                        <h3>Avaliação técnica e comportamental</h3>
-                        <p>Filtramos aderência técnica, soft skills e fit cultural antes de qualquer conversa com você.</p>
+                        <h3 data-i18n="how.3.title">Avaliação técnica e comportamental</h3>
+                        <p data-i18n="how.3.text">Analisamos aderência técnica, competências comportamentais e alinhamento cultural antes de apresentar qualquer candidato.</p>
                     </div>
                     <div class="step">
-                        <h3>Shortlist e contratação</h3>
-                        <p>Você recebe poucos candidatos, todos qualificados, e nós acompanhamos até o aceite da proposta.</p>
+                        <h3 data-i18n="how.4.title">Shortlist e contratação</h3>
+                        <p data-i18n="how.4.text">Você recebe uma seleção enxuta de candidatos qualificados, e acompanhamos o processo até o aceite da proposta.</p>
                     </div>
                 </div>
             </div>
@@ -552,26 +576,26 @@
         <section class="section">
             <div class="container benefits">
                 <div>
-                    <span class="eyebrow">O que você ganha</span>
-                    <h2 class="section-title">Mais foco no produto, menos tempo recrutando</h2>
+                    <span class="eyebrow" data-i18n="ben.eyebrow">Benefícios</span>
+                    <h2 class="section-title" data-i18n="ben.title">Mais foco no produto, menos tempo em recrutamento</h2>
                     <ul class="benefits__list" style="margin-top: 32px;">
                         <li>
                             <div class="card__icon tone-navy"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
-                            <div><strong>Tempo de volta para o time</strong><span>Seus seniores entrevistam só quem já passou pelo nosso filtro.</span></div>
+                            <div><strong data-i18n="ben.1.title">Mais tempo para a equipe</strong><span data-i18n="ben.1.text">Seus profissionais seniores entrevistam apenas candidatos previamente qualificados.</span></div>
                         </li>
                         <li>
                             <div class="card__icon tone-blue"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
-                            <div><strong>Contratações mais assertivas</strong><span>Olhamos para o técnico e para as pessoas, para reduzir o risco de errar.</span></div>
+                            <div><strong data-i18n="ben.2.title">Contratações mais assertivas</strong><span data-i18n="ben.2.text">Avaliamos competências técnicas e comportamentais para reduzir o risco de uma contratação equivocada.</span></div>
                         </li>
                         <li>
                             <div class="card__icon tone-orange"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
-                            <div><strong>Parceria próxima</strong><span>Comunicação direta e transparência em cada etapa do processo.</span></div>
+                            <div><strong data-i18n="ben.3.title">Parceria próxima</strong><span data-i18n="ben.3.text">Comunicação direta e transparência em todas as etapas do processo.</span></div>
                         </li>
                     </ul>
                 </div>
                 <figure class="quote" style="margin: 0;">
-                    <p>“Apaixonadas por pessoas, conectamos empresas e talentos por meio de processos ágeis e assertivos.”</p>
-                    <small>People Partners Consult · Maringá, PR</small>
+                    <p data-i18n="ben.quote">“Apaixonadas por pessoas, conectamos empresas e talentos por meio de processos ágeis e assertivos.”</p>
+                    <small data-i18n="common.location">People Partners Consult · Maringá, PR</small>
                     <div class="brand-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 </figure>
             </div>
@@ -581,9 +605,9 @@
         <section class="section section--cream" id="quem-somos">
             <div class="container">
                 <div class="section-head section-head--center">
-                    <span class="eyebrow">Quem somos</span>
-                    <h2 class="section-title">Pessoas cuidando de pessoas</h2>
-                    <p class="section-lead">A People Partners Consult é uma consultoria de gestão de pessoas que nasceu em Maringá, PR, para tornar o recrutamento mais humano, ágil e assertivo.</p>
+                    <span class="eyebrow" data-i18n="about.eyebrow">Quem somos</span>
+                    <h2 class="section-title" data-i18n="about.title">Pessoas cuidando de pessoas</h2>
+                    <p class="section-lead" data-i18n="about.lead">A People Partners Consult é uma consultoria em gestão de pessoas, sediada em Maringá (PR), dedicada a tornar o recrutamento mais humano, ágil e assertivo.</p>
                 </div>
                 <div class="grid grid--2">
                     <div class="person">
@@ -591,17 +615,17 @@
                             <div class="person__top">
                                 <div class="avatar">
                                     ID
-                                    <img src="assets/isabela.jpg" alt="Foto de Isabela Dias Neves" loading="lazy" onerror="this.remove()">
+                                    <img src="assets/isabela.jpg" alt="Foto de Isabela Dias Neves" data-i18n-attr="alt:about.isa.photo" loading="lazy" onerror="this.remove()">
                                 </div>
                                 <div>
                                     <h3>Isabela Dias Neves</h3>
-                                    <p class="person__role">Consultora de RH · Recrutamento Tech</p>
+                                    <p class="person__role" data-i18n="about.isa.role">Consultora de RH · Recrutamento em Tecnologia</p>
                                 </div>
                             </div>
-                            <p class="person__bio">Mais de 12 anos em RH, com foco em recrutamento de tecnologia. Conduziu contratações de back-end, front-end, full stack, DevOps, QA, dados e tech leads em empresas como Objective, Benner e Eleflow, sempre lado a lado com a liderança técnica. Tem MBA Executivo em Gestão de Pessoas e Liderança pela FGV.</p>
+                            <p class="person__bio" data-i18n="about.isa.bio">Mais de 12 anos de experiência em Recursos Humanos, com foco em recrutamento de tecnologia. Conduziu contratações de back-end, front-end, full stack, DevOps, QA, dados e tech leads em empresas como Objective, Benner e Eleflow, sempre em parceria com a liderança técnica. MBA Executivo em Gestão de Pessoas e Liderança pela FGV.</p>
                             <a class="btn btn--blue btn--sm" href="https://www.linkedin.com/in/isabela-dias-neves-a3a03970/" target="_blank" rel="noopener noreferrer">
                                 <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
-                                Ver LinkedIn
+                                <span data-i18n="about.linkedin">Ver perfil no LinkedIn</span>
                             </a>
                         </article>
                     </div>
@@ -610,17 +634,17 @@
                             <div class="person__top">
                                 <div class="avatar">
                                     MC
-                                    <img src="assets/maria-carolina.jpg" alt="Foto de Maria Carolina Ribeiro" loading="lazy" onerror="this.remove()">
+                                    <img src="assets/maria-carolina.jpg" alt="Foto de Maria Carolina Ribeiro" data-i18n-attr="alt:about.maria.photo" loading="lazy" onerror="this.remove()">
                                 </div>
                                 <div>
                                     <h3>Maria Carolina Ribeiro</h3>
-                                    <p class="person__role">Psicóloga Organizacional · Recrutamento Estratégico</p>
+                                    <p class="person__role" data-i18n="about.maria.role">Psicóloga Organizacional · Recrutamento Estratégico</p>
                                 </div>
                             </div>
-                            <p class="person__bio">Mais de 20 anos em gestão de pessoas. Foi HR Business Partner de times de tecnologia na Objective e na Invillia, apoiando gestores de desenvolvimento e tech leads na formação de equipes. Na People Partners, lidera recrutamentos estratégicos para tecnologia, mercado financeiro e seguros.</p>
+                            <p class="person__bio" data-i18n="about.maria.bio">Mais de 20 anos de experiência em gestão de pessoas. Atuou como HR Business Partner de equipes de tecnologia na Objective e na Invillia, apoiando gestores de desenvolvimento e tech leads na formação de times. Na People Partners, lidera recrutamentos estratégicos para tecnologia, mercado financeiro e seguros.</p>
                             <a class="btn btn--blue btn--sm" href="https://www.linkedin.com/in/mariacarolinaribeiro/" target="_blank" rel="noopener noreferrer">
                                 <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
-                                Ver LinkedIn
+                                <span data-i18n="about.linkedin">Ver perfil no LinkedIn</span>
                             </a>
                         </article>
                     </div>
@@ -633,16 +657,16 @@
             <div class="container">
                 <div class="leaders">
                     <div>
-                        <span class="eyebrow">Além da contratação</span>
-                        <h2 class="section-title">Também apoiamos quem lidera</h2>
-                        <p class="section-lead">Contratar bem é o primeiro passo. Para coordenadores que querem desenvolver o próprio time e a própria liderança, oferecemos mentoria e programas de desenvolvimento.</p>
+                        <span class="eyebrow" data-i18n="lead.eyebrow">Além da contratação</span>
+                        <h2 class="section-title" data-i18n="lead.title">Apoio ao desenvolvimento de lideranças</h2>
+                        <p class="section-lead" data-i18n="lead.lead">Contratar bem é o primeiro passo. Para coordenadores que desejam desenvolver sua equipe e a própria liderança, oferecemos mentoria e programas de desenvolvimento.</p>
                     </div>
                     <div class="tags">
-                        <span class="tag">Desenvolvimento de lideranças</span>
-                        <span class="tag">Mentoria para líderes</span>
-                        <span class="tag">RH ágil</span>
-                        <span class="tag">Programas de estágio</span>
-                        <span class="tag">Desenvolvimento de times de RH</span>
+                        <span class="tag" data-i18n="lead.tag1">Desenvolvimento de lideranças</span>
+                        <span class="tag" data-i18n="lead.tag2">Mentoria para líderes</span>
+                        <span class="tag" data-i18n="lead.tag3">RH ágil</span>
+                        <span class="tag" data-i18n="lead.tag4">Programas de estágio</span>
+                        <span class="tag" data-i18n="lead.tag5">Desenvolvimento de equipes de RH</span>
                     </div>
                 </div>
             </div>
@@ -653,29 +677,29 @@
         <section class="section section--cream" id="faq">
             <div class="container">
                 <div class="section-head section-head--center">
-                    <span class="eyebrow">Dúvidas frequentes</span>
-                    <h2 class="section-title">Antes de abrir sua vaga</h2>
+                    <span class="eyebrow" data-i18n="faq.eyebrow">Dúvidas frequentes</span>
+                    <h2 class="section-title" data-i18n="faq.title">Antes de iniciar um processo</h2>
                 </div>
                 <div class="faq">
                     <details>
-                        <summary>Quais perfis vocês recrutam?</summary>
-                        <p>Profissionais de tecnologia de diferentes níveis e especialidades, como desenvolvimento back-end, front-end, mobile, QA, dados e lideranças técnicas. Conte sua necessidade e avaliamos juntos.</p>
+                        <summary data-i18n="faq.1.q">Quais perfis vocês recrutam?</summary>
+                        <p data-i18n="faq.1.a">Profissionais de tecnologia de diferentes níveis e especialidades, como desenvolvimento back-end, front-end e mobile, QA, dados e lideranças técnicas. Compartilhe sua necessidade e avaliaremos em conjunto.</p>
                     </details>
                     <details>
-                        <summary>Quanto do meu tempo o processo exige?</summary>
-                        <p>Pouco. Você participa do briefing inicial e das entrevistas finais com a shortlist. A busca, a triagem e as avaliações ficam com a gente.</p>
+                        <summary data-i18n="faq.2.q">Quanto do meu tempo o processo exige?</summary>
+                        <p data-i18n="faq.2.a">Pouco. Você participa do briefing inicial e das entrevistas finais com a shortlist. A busca, a triagem e as avaliações ficam sob nossa responsabilidade.</p>
                     </details>
                     <details>
-                        <summary>Vocês avaliam a parte técnica?</summary>
-                        <p>Sim. Alinhamos com você os critérios técnicos da vaga e combinamos essa análise com a avaliação comportamental e de fit cultural.</p>
+                        <summary data-i18n="faq.3.q">Vocês avaliam as competências técnicas?</summary>
+                        <p data-i18n="faq.3.a">Sim. Definimos com você os critérios técnicos da posição e combinamos essa análise com a avaliação comportamental e de alinhamento cultural.</p>
                     </details>
                     <details>
-                        <summary>Atendem vagas remotas ou de outras cidades?</summary>
-                        <p>Sim. Estamos em Maringá, PR, e atendemos vagas presenciais, híbridas e remotas.</p>
+                        <summary data-i18n="faq.4.q">Vocês atendem vagas remotas ou em outras cidades?</summary>
+                        <p data-i18n="faq.4.a">Sim. Nossa sede fica em Maringá (PR), e atendemos posições presenciais, híbridas e remotas.</p>
                     </details>
                     <details>
-                        <summary>Como começo?</summary>
-                        <p>Mande uma mensagem no WhatsApp contando sobre a vaga. Marcamos uma conversa rápida para entender o que seu time precisa.</p>
+                        <summary data-i18n="faq.5.q">Como iniciar?</summary>
+                        <p data-i18n="faq.5.a">Envie uma mensagem pelo WhatsApp com as informações da vaga. Agendaremos uma conversa para compreender as necessidades da sua equipe.</p>
                     </details>
                 </div>
             </div>
@@ -684,13 +708,13 @@
         <!-- Contato -->
         <section class="section contact" id="contato">
             <div class="container">
-                <span class="eyebrow" style="color: var(--yellow);">Vamos conversar</span>
-                <h2 class="section-title">Tem uma vaga aberta no seu time?</h2>
-                <p class="section-lead" style="margin-left: auto; margin-right: auto;">Conte o que você precisa e a gente cuida do resto.</p>
+                <span class="eyebrow" style="color: var(--yellow);" data-i18n="contact.eyebrow">Fale conosco</span>
+                <h2 class="section-title" data-i18n="contact.title">Vamos conversar sobre a sua vaga?</h2>
+                <p class="section-lead" style="margin-left: auto; margin-right: auto;" data-i18n="contact.lead">Conte-nos o que sua equipe precisa e cuidaremos de todo o processo.</p>
                 <div class="contact__actions">
                     <a class="btn btn--primary" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer">
                         <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                        Falar no WhatsApp
+                        <span data-i18n="contact.cta">Falar pelo WhatsApp</span>
                     </a>
                 </div>
                 <div class="contact__channels">
@@ -704,14 +728,14 @@
 
     <footer class="footer">
         <div class="container footer__inner">
-            <a href="#topo" class="logo" aria-label="People Partners Consult, voltar ao topo">
+            <a href="#topo" class="logo" aria-label="People Partners Consult, voltar ao topo" data-i18n-attr="aria-label:a11y.top">
                 <svg aria-hidden="true" stroke="url(#logo-grad)"><use href="#i-logo"/></svg>
                 <span class="logo__text">
                     <span class="logo__people">PEOPLE</span>
                     <span class="logo__partners">partners</span>
                 </span>
             </a>
-            <small>© <span data-year>2026</span> People Partners Consult · Maringá, PR</small>
+            <small>© <span data-year>2026</span> <span data-i18n="common.location">People Partners Consult · Maringá, PR</span></small>
             <div class="social">
                 <a href="https://www.instagram.com/peoplepartnersconsult/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
                 <a href="https://www.linkedin.com/company/people-partners-consult" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
@@ -720,18 +744,279 @@
         </div>
     </footer>
 
-    <a class="whatsapp-float" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <a class="whatsapp-float" data-whatsapp href="https://wa.me/5544998047955" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp" data-i18n-attr="aria-label:contact.cta">
         <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
     </a>
 
     <script>
         // Contatos centralizados: altere aqui.
         const WHATSAPP_NUMBER = '5544998047955';
-        const WHATSAPP_MESSAGE = 'Olá! Vi o site da People Partners Consult e tenho uma vaga de tecnologia para o meu time. Podemos conversar?';
         const EMAIL = ''; // TODO: e-mail de contato
 
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-        document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = waUrl; });
+        // Traduções. O português fica escrito no próprio HTML e é lido da página
+        // ao carregar, então aqui só entram as chaves que não estão no HTML.
+        const I18N = {
+            pt: {
+                'meta.title': 'People Partners Consult | Recrutamento de profissionais de tecnologia',
+                'meta.description': 'Recrutamento e seleção de profissionais de tecnologia para coordenadores de desenvolvimento. Um processo ágil e assertivo para contratar bem sem comprometer as entregas da sua equipe.',
+                'whatsapp.message': 'Olá! Conheci a People Partners Consult pelo site e gostaria de conversar sobre uma vaga de tecnologia na minha equipe.',
+                'a11y.menuOpen': 'Abrir menu',
+                'a11y.menuClose': 'Fechar menu',
+            },
+            en: {
+                'meta.title': 'People Partners Consult | Tech Recruitment',
+                'meta.description': 'Technology recruitment and selection for development managers. An agile, precise process so you can hire well without compromising your team’s delivery.',
+                'whatsapp.message': 'Hello! I found People Partners Consult through your website and would like to discuss a tech position on my team.',
+                'a11y.menuOpen': 'Open menu',
+                'a11y.menuClose': 'Close menu',
+                'a11y.home': 'People Partners Consult, home',
+                'a11y.top': 'People Partners Consult, back to top',
+                'a11y.nav': 'Main',
+                'a11y.lang': 'Language',
+                'nav.how': 'How it works',
+                'nav.about': 'About us',
+                'nav.faq': 'FAQ',
+                'nav.contact': 'Contact',
+                'nav.cta': 'Contact us',
+                'hero.tag': 'Tech recruitment and selection',
+                'hero.title': 'Your team needs tech talent. <em>You need time.</em>',
+                'hero.lead': 'While you lead development, we handle the entire hiring process. We find professionals with the right technical expertise and cultural fit for your team, through an agile and precise process.',
+                'hero.cta': 'Start a search',
+                'hero.cta2': 'See our process',
+                'hero.cardTitle': 'For development managers:',
+                'hero.check1': 'Fewer team hours spent on interviews',
+                'hero.check2': 'Candidates assessed on both technical and behavioral skills',
+                'hero.check3': 'A process that understands tech stack, seniority and culture',
+                'hero.check4': 'Close support from briefing to hire',
+                'pain.eyebrow': 'Common challenges',
+                'pain.title': 'Hiring shouldn’t compromise your team’s delivery',
+                'pain.lead': 'Anyone leading a development team knows the cost of an open position: delayed deliveries, an overloaded team and less time for strategic work.',
+                'pain.1.title': 'Endless interviews',
+                'pain.1.text': 'You and your senior engineers spend hours screening résumés and interviewing candidates who don’t fit the profile.',
+                'pain.2.title': 'Recruitment without technical insight',
+                'pain.2.text': 'Candidates arrive without the tech stack or seniority the role actually requires.',
+                'pain.3.title': 'Costly mis-hires',
+                'pain.3.text': 'When a new hire doesn’t fit the team, the cost shows up as rework, friction and yet another open position.',
+                'pain.4.title': 'Positions open for too long',
+                'pain.4.text': 'Weeks go by, demand grows and the roadmap waits for the next hire.',
+                'how.eyebrow': 'How it works',
+                'how.title': 'A structured process, built with you',
+                'how.lead': 'You take part in the decisive moments; we take care of everything else.',
+                'how.1.title': 'Briefing with leadership',
+                'how.1.text': 'We learn about your tech stack, seniority requirements, project challenges and team culture.',
+                'how.2.title': 'Headhunting and market mapping',
+                'how.2.text': 'We identify and approach the best-fit professionals, including those who are not actively looking.',
+                'how.3.title': 'Technical and behavioral assessment',
+                'how.3.text': 'We evaluate technical fit, soft skills and cultural alignment before presenting any candidate.',
+                'how.4.title': 'Shortlist and hiring',
+                'how.4.text': 'You receive a focused shortlist of qualified candidates, and we support you until the offer is accepted.',
+                'ben.eyebrow': 'Benefits',
+                'ben.title': 'More focus on product, less time recruiting',
+                'ben.1.title': 'Time back for your team',
+                'ben.1.text': 'Your senior engineers only interview pre-qualified candidates.',
+                'ben.2.title': 'More accurate hires',
+                'ben.2.text': 'We assess technical and behavioral skills to reduce the risk of a mis-hire.',
+                'ben.3.title': 'Close partnership',
+                'ben.3.text': 'Direct communication and transparency at every stage of the process.',
+                'ben.quote': '“Passionate about people, we connect companies and talent through agile and precise processes.”',
+                'common.location': 'People Partners Consult · Maringá, Brazil',
+                'about.eyebrow': 'About us',
+                'about.title': 'People caring for people',
+                'about.lead': 'People Partners Consult is a people management consultancy based in Maringá, Brazil, dedicated to making recruitment more human, agile and precise.',
+                'about.isa.photo': 'Photo of Isabela Dias Neves',
+                'about.isa.role': 'HR Consultant · Tech Recruitment',
+                'about.isa.bio': 'Over 12 years of experience in Human Resources, focused on tech recruitment. She has hired back-end, front-end, full-stack, DevOps, QA, data and tech lead professionals at companies such as Objective, Benner and Eleflow, always in close partnership with technical leadership. Executive MBA in People Management and Leadership from FGV.',
+                'about.maria.photo': 'Photo of Maria Carolina Ribeiro',
+                'about.maria.role': 'Organizational Psychologist · Strategic Recruitment',
+                'about.maria.bio': 'Over 20 years of experience in people management. She served as HR Business Partner for technology teams at Objective and Invillia, supporting development managers and tech leads in building their teams. At People Partners, she leads strategic recruitment for technology, financial services and insurance.',
+                'about.linkedin': 'View LinkedIn profile',
+                'lead.eyebrow': 'Beyond hiring',
+                'lead.title': 'Supporting leadership development',
+                'lead.lead': 'Hiring well is the first step. For managers who want to develop their team and their own leadership, we offer mentoring and development programs.',
+                'lead.tag1': 'Leadership development',
+                'lead.tag2': 'Leadership mentoring',
+                'lead.tag3': 'Agile HR',
+                'lead.tag4': 'Internship programs',
+                'lead.tag5': 'HR team development',
+                'faq.eyebrow': 'Frequently asked questions',
+                'faq.title': 'Before starting a search',
+                'faq.1.q': 'What profiles do you recruit?',
+                'faq.1.a': 'Technology professionals across levels and specialties, such as back-end, front-end and mobile development, QA, data and technical leadership. Share your needs and we will assess them together.',
+                'faq.2.q': 'How much of my time does the process require?',
+                'faq.2.a': 'Very little. You join the initial briefing and the final interviews with the shortlist. Sourcing, screening and assessments are our responsibility.',
+                'faq.3.q': 'Do you assess technical skills?',
+                'faq.3.a': 'Yes. We define the technical criteria for the role with you and combine that analysis with behavioral and cultural-fit assessments.',
+                'faq.4.q': 'Do you work with remote positions or other locations?',
+                'faq.4.a': 'Yes. We are based in Maringá, Brazil, and work with on-site, hybrid and remote positions.',
+                'faq.5.q': 'How do I get started?',
+                'faq.5.a': 'Send us a WhatsApp message with details about the position. We will schedule a call to understand your team’s needs.',
+                'contact.eyebrow': 'Get in touch',
+                'contact.title': 'Shall we talk about your open position?',
+                'contact.lead': 'Tell us what your team needs and we will take care of the entire process.',
+                'contact.cta': 'Message us on WhatsApp',
+            },
+            es: {
+                'meta.title': 'People Partners Consult | Reclutamiento tecnológico',
+                'meta.description': 'Reclutamiento y selección de profesionales de tecnología para coordinadores de desarrollo. Un proceso ágil y asertivo para contratar bien sin comprometer las entregas de su equipo.',
+                'whatsapp.message': '¡Hola! Conocí People Partners Consult a través de su sitio web y me gustaría conversar sobre una vacante de tecnología en mi equipo.',
+                'a11y.menuOpen': 'Abrir menú',
+                'a11y.menuClose': 'Cerrar menú',
+                'a11y.home': 'People Partners Consult, inicio',
+                'a11y.top': 'People Partners Consult, volver arriba',
+                'a11y.nav': 'Principal',
+                'a11y.lang': 'Idioma',
+                'nav.how': 'Cómo trabajamos',
+                'nav.about': 'Quiénes somos',
+                'nav.faq': 'Preguntas',
+                'nav.contact': 'Contacto',
+                'nav.cta': 'Contáctenos',
+                'hero.tag': 'Reclutamiento y selección en tecnología',
+                'hero.title': 'Su equipo necesita talento tecnológico. <em>Usted necesita tiempo.</em>',
+                'hero.lead': 'Mientras usted lidera el desarrollo, nosotros conducimos todo el proceso de contratación. Identificamos profesionales con dominio técnico y afinidad con la cultura de su equipo, mediante un proceso ágil y asertivo.',
+                'hero.cta': 'Iniciar un proceso',
+                'hero.cta2': 'Conozca el proceso',
+                'hero.cardTitle': 'Para coordinadores de desarrollo:',
+                'hero.check1': 'Menos horas del equipo dedicadas a entrevistas',
+                'hero.check2': 'Candidatos evaluados en lo técnico y lo conductual',
+                'hero.check3': 'Un proceso que entiende de stack, seniority y cultura',
+                'hero.check4': 'Acompañamiento cercano, del briefing a la contratación',
+                'pain.eyebrow': 'Desafíos comunes',
+                'pain.title': 'Contratar no debería comprometer las entregas de su equipo',
+                'pain.lead': 'Quien coordina un equipo de desarrollo conoce el costo de una vacante abierta: entregas retrasadas, un equipo sobrecargado y menos tiempo para lo estratégico.',
+                'pain.1.title': 'Entrevistas en exceso',
+                'pain.1.text': 'Usted y los profesionales sénior del equipo dedican horas a revisar currículums y a entrevistar perfiles poco adecuados.',
+                'pain.2.title': 'Reclutamiento sin visión técnica',
+                'pain.2.text': 'Los candidatos llegan sin la afinidad con el stack o la seniority que el puesto realmente requiere.',
+                'pain.3.title': 'Contrataciones equivocadas',
+                'pain.3.text': 'Cuando el profesional no se adapta al equipo, el costo se refleja en retrabajo, desgaste y una nueva vacante abierta.',
+                'pain.4.title': 'Vacantes abiertas por demasiado tiempo',
+                'pain.4.text': 'Pasan las semanas, la demanda crece y el roadmap espera la próxima contratación.',
+                'how.eyebrow': 'Cómo trabajamos',
+                'how.title': 'Un proceso estructurado, construido con usted',
+                'how.lead': 'Usted participa en los momentos decisivos; nosotros nos encargamos de las demás etapas.',
+                'how.1.title': 'Briefing con el liderazgo',
+                'how.1.text': 'Comprendemos el stack, la seniority, los desafíos del proyecto y la cultura de su equipo.',
+                'how.2.title': 'Headhunting y mapeo de mercado',
+                'how.2.text': 'Identificamos y contactamos a los profesionales más adecuados, incluso a quienes no están buscando activamente nuevas oportunidades.',
+                'how.3.title': 'Evaluación técnica y conductual',
+                'how.3.text': 'Analizamos la afinidad técnica, las competencias conductuales y el alineamiento cultural antes de presentar a cualquier candidato.',
+                'how.4.title': 'Shortlist y contratación',
+                'how.4.text': 'Usted recibe una selección acotada de candidatos calificados, y acompañamos el proceso hasta la aceptación de la oferta.',
+                'ben.eyebrow': 'Beneficios',
+                'ben.title': 'Más foco en el producto, menos tiempo en reclutamiento',
+                'ben.1.title': 'Más tiempo para su equipo',
+                'ben.1.text': 'Sus profesionales sénior entrevistan solo a candidatos previamente calificados.',
+                'ben.2.title': 'Contrataciones más asertivas',
+                'ben.2.text': 'Evaluamos competencias técnicas y conductuales para reducir el riesgo de una contratación equivocada.',
+                'ben.3.title': 'Una alianza cercana',
+                'ben.3.text': 'Comunicación directa y transparencia en cada etapa del proceso.',
+                'ben.quote': '“Apasionadas por las personas, conectamos empresas y talentos mediante procesos ágiles y asertivos.”',
+                'common.location': 'People Partners Consult · Maringá, Brasil',
+                'about.eyebrow': 'Quiénes somos',
+                'about.title': 'Personas que cuidan de personas',
+                'about.lead': 'People Partners Consult es una consultora en gestión de personas con sede en Maringá, Brasil, dedicada a hacer el reclutamiento más humano, ágil y asertivo.',
+                'about.isa.photo': 'Foto de Isabela Dias Neves',
+                'about.isa.role': 'Consultora de RR. HH. · Reclutamiento Tecnológico',
+                'about.isa.bio': 'Más de 12 años de experiencia en Recursos Humanos, con foco en reclutamiento tecnológico. Ha liderado contrataciones de perfiles back-end, front-end, full stack, DevOps, QA, datos y tech leads en empresas como Objective, Benner y Eleflow, siempre en estrecha colaboración con el liderazgo técnico. MBA Ejecutivo en Gestión de Personas y Liderazgo por la FGV.',
+                'about.maria.photo': 'Foto de Maria Carolina Ribeiro',
+                'about.maria.role': 'Psicóloga Organizacional · Reclutamiento Estratégico',
+                'about.maria.bio': 'Más de 20 años de experiencia en gestión de personas. Se desempeñó como HR Business Partner de equipos de tecnología en Objective e Invillia, apoyando a gerentes de desarrollo y tech leads en la formación de sus equipos. En People Partners, lidera reclutamientos estratégicos para tecnología, servicios financieros y seguros.',
+                'about.linkedin': 'Ver perfil en LinkedIn',
+                'lead.eyebrow': 'Más allá de la contratación',
+                'lead.title': 'Apoyo al desarrollo del liderazgo',
+                'lead.lead': 'Contratar bien es el primer paso. Para coordinadores que desean desarrollar su equipo y su propio liderazgo, ofrecemos mentoría y programas de desarrollo.',
+                'lead.tag1': 'Desarrollo de liderazgo',
+                'lead.tag2': 'Mentoría para líderes',
+                'lead.tag3': 'RR. HH. ágil',
+                'lead.tag4': 'Programas de pasantías',
+                'lead.tag5': 'Desarrollo de equipos de RR. HH.',
+                'faq.eyebrow': 'Preguntas frecuentes',
+                'faq.title': 'Antes de iniciar un proceso',
+                'faq.1.q': '¿Qué perfiles reclutan?',
+                'faq.1.a': 'Profesionales de tecnología de distintos niveles y especialidades, como desarrollo back-end, front-end y mobile, QA, datos y liderazgo técnico. Compártanos su necesidad y la evaluaremos en conjunto.',
+                'faq.2.q': '¿Cuánto de mi tiempo requiere el proceso?',
+                'faq.2.a': 'Poco. Usted participa en el briefing inicial y en las entrevistas finales con la shortlist. La búsqueda, la preselección y las evaluaciones quedan bajo nuestra responsabilidad.',
+                'faq.3.q': '¿Evalúan las competencias técnicas?',
+                'faq.3.a': 'Sí. Definimos con usted los criterios técnicos del puesto y combinamos ese análisis con la evaluación conductual y de alineamiento cultural.',
+                'faq.4.q': '¿Trabajan con vacantes remotas o en otras ciudades?',
+                'faq.4.a': 'Sí. Nuestra sede está en Maringá, Brasil, y trabajamos con posiciones presenciales, híbridas y remotas.',
+                'faq.5.q': '¿Cómo empezar?',
+                'faq.5.a': 'Envíenos un mensaje por WhatsApp con la información de la vacante. Agendaremos una conversación para comprender las necesidades de su equipo.',
+                'contact.eyebrow': 'Contáctenos',
+                'contact.title': '¿Conversamos sobre su vacante?',
+                'contact.lead': 'Cuéntenos qué necesita su equipo y nos encargaremos de todo el proceso.',
+                'contact.cta': 'Escribir por WhatsApp',
+            },
+        };
+        const LANGS = ['pt', 'en', 'es'];
+        const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es' };
+        const STORAGE_KEY = 'pp-lang';
+
+        // Lê o português direto do HTML para não duplicar textos.
+        document.querySelectorAll('[data-i18n]').forEach((el) => { I18N.pt[el.dataset.i18n] = el.textContent.trim(); });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { I18N.pt[el.dataset.i18nHtml] = el.innerHTML.trim(); });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+            const [attr, key] = el.dataset.i18nAttr.split(':');
+            if (!(key in I18N.pt)) I18N.pt[key] = el.getAttribute(attr);
+        });
+
+        function t(lang, key) {
+            const value = I18N[lang][key];
+            if (value === undefined) {
+                console.warn(`[i18n] chave sem tradução em "${lang}": ${key}`);
+                return I18N.pt[key];
+            }
+            return value;
+        }
+
+        function detectLang() {
+            const fromUrl = new URLSearchParams(location.search).get('lang');
+            if (LANGS.includes(fromUrl)) return fromUrl;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (LANGS.includes(saved)) return saved;
+            } catch (e) { /* armazenamento indisponível */ }
+            for (const tag of navigator.languages || [navigator.language || '']) {
+                const base = tag.toLowerCase().slice(0, 2);
+                if (LANGS.includes(base)) return base;
+            }
+            return 'pt';
+        }
+
+        const toggle = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('menu');
+        let currentLang = 'pt';
+
+        function setLang(lang, persist) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(lang, el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(lang, el.dataset.i18nHtml); });
+            document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+                const [attr, key] = el.dataset.i18nAttr.split(':');
+                el.setAttribute(attr, t(lang, key));
+            });
+            document.documentElement.lang = HTML_LANG[lang];
+            document.title = t(lang, 'meta.title');
+            document.querySelector('meta[name="description"]').setAttribute('content', t(lang, 'meta.description'));
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t(lang, 'whatsapp.message'))}`;
+            document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = waUrl; });
+
+            const open = menu.classList.contains('is-open');
+            toggle.setAttribute('aria-label', t(lang, open ? 'a11y.menuClose' : 'a11y.menuOpen'));
+
+            document.querySelectorAll('[data-lang]').forEach((btn) => {
+                btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+            });
+            if (persist) {
+                try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* armazenamento indisponível */ }
+            }
+        }
+
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+            btn.addEventListener('click', () => setLang(btn.dataset.lang, true));
+        });
+        setLang(detectLang(), false);
 
         if (EMAIL) {
             document.querySelectorAll('[data-email]').forEach((a) => {
@@ -743,17 +1028,15 @@
 
         document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-        const toggle = document.querySelector('.menu-toggle');
-        const menu = document.getElementById('menu');
         toggle.addEventListener('click', () => {
             const open = menu.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', String(open));
-            toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+            toggle.setAttribute('aria-label', t(currentLang, open ? 'a11y.menuClose' : 'a11y.menuOpen'));
         });
         menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
             menu.classList.remove('is-open');
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', 'Abrir menu');
+            toggle.setAttribute('aria-label', t(currentLang, 'a11y.menuOpen'));
         }));
     </script>
 </body>
